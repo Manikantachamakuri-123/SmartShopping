@@ -1,0 +1,245 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Products | Smart Shopping</title>
+
+    <link rel="icon" type="image/png"
+          href="{% static 'market/images/Smart Shopping Logo.png' %}">
+
+    <link rel="stylesheet" href="{% static 'market/style.css' %}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <div class="logo">
+        Smart<span>Shopping.</span>
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="{% url 'products' %}">Products</a>
+        <a href="/#categories">Categories</a>
+        <a href="#footer">Contact</a>
+    </nav>
+
+    <a href="{% url 'cart' %}" class="cart-btn">
+        🛒 My Cart
+    </a>
+
+</header>
+
+
+<!-- PRODUCTS SECTION -->
+<section class="products-section">
+
+    <!-- HEADING AND SEARCH BAR -->
+    <div class="section-heading">
+
+        <div>
+            <h2>Explore Our Products</h2>
+
+            <p class="section-text">
+                Choose your favourite products and shop now!
+            </p>
+
+            {% if query %}
+                <h3>Search Results for "{{ query }}"</h3>
+            {% endif %}
+        </div>
+
+        <!-- SEARCH BAR -->
+        <form class="search-box"
+              action="{% url 'products' %}"
+              method="get">
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Search products..."
+                value="{{ query }}"
+            >
+
+            <button type="submit">
+                🔍
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- MESSAGES -->
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+
+    <!-- PRODUCT CARDS -->
+    <div class="products-container">
+
+        {% for product in products %}
+
+        <div class="product-card">
+
+            <!-- PRODUCT IMAGE -->
+            <div class="product-image">
+
+                {% with name=product.name|lower %}
+
+                    {% if "laptop" in name %}
+
+                        <img
+                            src="{% static 'market/images/laptop.jpg' %}"
+                            alt="Laptop"
+                        >
+
+                    {% elif "mobile" in name %}
+
+                        <img
+                            src="{% static 'market/images/mobile.jpg' %}"
+                            alt="Mobile"
+                        >
+
+                    {% elif "headphone" in name %}
+
+                        <img
+                            src="{% static 'market/images/headphones.jpg' %}"
+                            alt="Headphones"
+                        >
+
+                    {% else %}
+
+                        <div class="no-image">
+                            🛍️
+                        </div>
+
+                    {% endif %}
+
+                {% endwith %}
+
+            </div>
+
+
+            <!-- PRODUCT INFORMATION -->
+            <div class="product-info">
+
+                <h3>{{ product.name }}</h3>
+
+                <div class="price">
+                    ₹{{ product.price }}
+                </div>
+
+                <p class="stock">
+                    Available Stock: {{ product.stock }}
+                </p>
+
+
+                <!-- ADD TO CART -->
+                {% if product.stock > 0 %}
+
+                    <form
+                        action="{% url 'add_to_cart' product.id %}"
+                        method="POST"
+                    >
+
+                        {% csrf_token %}
+
+                        <input
+                            type="number"
+                            name="quantity"
+                            min="1"
+                            max="{{ product.stock }}"
+                            value="1"
+                            required
+                        >
+
+                        <button type="submit" class="order-btn">
+                            Add to Cart 🛒
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <button class="out-stock" disabled>
+                        Out of Stock
+                    </button>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+            <!-- NO PRODUCTS MESSAGE -->
+            <div class="no-products">
+
+                {% if query %}
+
+                    <h3>No Products Found!</h3>
+
+                    <p>
+                        Sorry, we couldn't find "{{ query }}".
+                    </p>
+
+                    <a href="{% url 'products' %}" class="shop-btn">
+                        View All Products
+                    </a>
+
+                {% else %}
+
+                    <h3>No Products Available</h3>
+
+                    <p>Please check again later.</p>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer" id="footer">
+
+    <h2>Smart<span>Shopping.</span></h2>
+
+    <p>Your happiness is our priority.</p>
+
+    <div class="footer-links">
+
+        <a href="/">Home</a>
+
+        <a href="{% url 'products' %}">Products</a>
+
+        <a href="/#categories">Categories</a>
+
+    </div>
+
+    <p class="copyright">
+        © 2026 Smart Shopping. All Rights Reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>

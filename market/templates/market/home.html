@@ -1,0 +1,154 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Shopping</title>
+
+    <!-- Browser Tab Logo -->
+    <link rel="icon" type="image/png"
+          href="{% static 'market/images/Smart Shopping Logo.png' %}">
+
+    <link rel="stylesheet" href="{% static 'market/style.css' %}">
+</head>
+<body>
+
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <div class="logo">
+        Smart<span>Shopping.</span>
+    </div>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="{% url 'products' %}">Products</a>
+        <a href="#footer">Contact</a>
+    </nav>
+
+    <form class="search-box" action="{% url 'products' %}" method="get">
+        <input type="text" name="q" placeholder="Search products...">
+        <button type="submit">🔍</button>
+    </form>
+
+    <a href="{% url 'cart' %}" class="cart-btn">🛒 My Cart</a>
+    <a href="{% url 'logout' %}" class="logout-btn">Logout</a> 
+</header>
+
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-content">
+        <p class="tagline">WELCOME TO SMART SHOPPING</p>
+
+        <h1>
+            Discover Your<br>
+            <span>Perfect Products</span>
+        </h1>
+
+        <p class="hero-text">
+            Shop smarter, live better.
+            Discover amazing products at amazing prices.
+        </p>
+
+        <a href="{% url 'products' %}" class="shop-btn">
+             Shop Now →
+        </a>
+        
+    </div>
+
+    <div class="hero-image">
+        <div class="hero-circle">🛍️</div>
+    </div>
+
+</section>
+
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+
+    <h2>Shop By Category</h2>
+    <p class="section-text">
+        Explore our popular categories
+    </p>
+
+    <div class="category-list">
+
+        <div class="category-item">
+            <div class="category-icon">💻</div>
+            <h3>Laptops</h3>
+            <p>Explore latest laptops</p>
+        </div>
+
+        <div class="category-item">
+            <div class="category-icon">📱</div>
+            <h3>Mobiles</h3>
+            <p>Discover smartphones</p>
+        </div>
+
+        <div class="category-item">
+            <div class="category-icon">🎧</div>
+            <h3>Headphones</h3>
+            <p>Enjoy clear sound</p>
+        </div>
+
+        <div class="category-item">
+            <div class="category-icon">⌚</div>
+            <h3>Accessories</h3>
+            <p>Explore more products</p>
+        </div>
+        
+
+    </div>
+
+</section>
+
+
+
+<!-- MESSAGES -->
+{% if messages %}
+<section class="messages">
+    {% for message in messages %}
+        <p class="message">{{ message }}</p>
+    {% endfor %}
+</section>
+{% endif %}
+
+
+
+
+
+
+
+
+<!-- FOOTER -->
+<footer class="footer" id="footer">
+    {% load static %}
+    <div class="logo">
+        <img src="{% static 'market/images/Smart Shopping Logo.png' %}"
+             alt="Smart Shopping Logo"
+             width="600">
+    </div>
+    <p>Your happiness is our priority.</p>
+
+    <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="{% url 'products'%}">Products</a>
+    </div>
+
+    <p class="copyright">
+        © 2026 Smart Shopping. All Rights Reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>
